@@ -33,6 +33,56 @@ body {
     color: #60a5fa;
 }
 
+.controls {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.controls label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #888;
+}
+
+.controls input[type="range"] {
+    width: 100px;
+    accent-color: #888;
+}
+
+.color-row {
+    display: flex;
+    gap: 12px;
+}
+
+.hex-input {
+    width: 60px;
+    font-family: monospace;
+    font-size: 11px;
+    padding: 2px 4px;
+    border: 1px solid #555;
+    border-radius: 3px;
+    background: transparent;
+    color: #ccc;
+}
+
+.controls input[type="color"] {
+    width: 28px;
+    height: 20px;
+    padding: 0;
+    border: 1px solid #555;
+    border-radius: 3px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.controls span {
+    min-width: 24px;
+    text-align: right;
+}
+
 .export-btn {
     font-family: monospace;
     font-size: 12px;
