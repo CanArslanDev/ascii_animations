@@ -1,0 +1,56 @@
+body {
+    background: #1a1a2e;
+    color: #eee;
+    font-family: monospace;
+    font-size: 28px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.spinner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.label {
+    font-size: 14px;
+    color: #888;
+    min-width: 100px;
+}
+
+.pendulum {
+    color: #1DDB7D;
+}
+
+.compress {
+    color: #f87171;
+}
+
+.sort {
+    color: #60a5fa;
+}
+
+.export-btn {
+    font-family: monospace;
+    font-size: 12px;
+    padding: 4px 12px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: transparent;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.export-btn:hover {
+    border-color: #aaa;
+    color: #eee;
+}
+
+.export-btn:disabled {
+    cursor: wait;
+    opacity: 0.5;
+}
