@@ -106,25 +106,28 @@ async function exportGif(frames, color, name, interval, btn) {
     canvas.width = textWidth + 20;
     canvas.height = 44;
 
-    const delay = Math.max(20, interval);
-    const transparentColor = 0x00FF00;
+    const minDelay = 20;
+    const step = interval < minDelay ? Math.round(minDelay / interval) : 1;
+    const delay = interval < minDelay ? step * interval : interval;
+    const bg = '#00FF00';
+    const transparentColor = parseInt(bg.replace('#', ''), 16);
     const gif = new GIF({
         workers: 2,
-        quality: 10,
+        quality: 1,
         width: canvas.width,
         height: canvas.height,
         workerScript: workerUrl,
         transparent: transparentColor
     });
 
-    for (const frame of frames) {
-        ctx.fillStyle = '#00FF00';
+    for (let i = 0; i < frames.length; i += step) {
+        ctx.fillStyle = bg;
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.font = '28px monospace';
         ctx.fillStyle = color;
         ctx.textBaseline = 'middle';
-        ctx.fillText(frame, 10, canvas.height / 2);
-        gif.addFrame(ctx, { copy: true, delay });
+        ctx.fillText(frames[i], 10, canvas.height / 2);
+        gif.addFrame(ctx, { copy: true, delay, dispose: 2, transparent: transparentColor });
     }
 
     gif.on('finished', (blob) => {
